@@ -14,9 +14,11 @@ pub fn main(init: std.process.Init) !void {
     var stdout_writer = std.Io.File.stdout().writer(io, &.{});
     const stdout = &stdout_writer.interface;
 
-    const my_num: u32 = getNumber();
+    const my_num = getNumber();
+    // const my_num: u32 = 42;
+    // if (my_num) |value| {} else |err| {}
 
-    try stdout.print("my_num={}\n", .{my_num});
+    try stdout.print("my_num={any}\n", .{my_num});
 }
 
 // This function is obviously weird and non-functional. But you will not be changing it for this quiz.
