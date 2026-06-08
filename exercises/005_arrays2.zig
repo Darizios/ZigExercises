@@ -28,11 +28,8 @@ pub fn main() void {
     // It should result in: 1 0 0 1 1 0 0 1 1 0 0 1
     const bit_pattern_unit = [_]u8{ 1, 0, 0, 1 };
 
-    std.debug.print("LEET: {any}", .{bit_pattern_unit});
-    std.debug.print("LEET: {any}", .{@as([4]u8, @splat(bit_pattern_unit))});
-
-    // const bit_pattern: [3 * bit_pattern_unit.len]u8 = @bitCast(@as([3][bit_pattern_unit.len]u8, @splat(bit_pattern_unit)));
-    const bit_pattern: [3 * bit_pattern_unit.len]u8 = @bitCast(@as([3][bit_pattern_unit.len]u8, bit_pattern_unit));
+    const bit_pattern: [3 * bit_pattern_unit.len]u8 = @bitCast(@as([3][bit_pattern_unit.len]u8, @splat(bit_pattern_unit)));
+    //const bit_pattern: [3 * bit_pattern_unit.len]u8 = @bitCast(@as([3][bit_pattern_unit.len]u8, bit_pattern_unit));
 
     // Okay, that's all of the problems. Let's see the results.
     //
